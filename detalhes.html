@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Vaquinha - Vakinha</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="index.html" class="logo">Vakinha.vk</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="campanhas.html">Campanhas</a></li>
+                <li><a href="criar.html" class="btn-criar">+ Criar Vaquinha</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="campaign-detail">
+        <div class="container">
+            <div class="campaign-header">
+                <img id="campaignImage" src="" alt="Imagem da Vaquinha" class="campaign-image-large">
+                <div class="campaign-info">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <h1 id="campaignTitle" style="margin: 0;"></h1>
+                        <span id="verifiedBadge" style="background: var(--card); color: var(--stamp); border: 2px solid var(--stamp); padding: 0.4rem 0.9rem; border-radius: 3px; font-size: 0.8rem; font-weight: bold; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; transform: rotate(-4deg); display: none;">✓ Verificado</span>
+                    </div>
+                    <div class="campaign-meta">
+                        <span id="campaignCategory" class="badge"></span>
+                        <span id="ratingBadge" style="margin-left: 1rem;"></span>
+                    </div>
+                    <p id="campaignOrganizer" class="organizer" style="margin-top: 1rem;"></p>
+                </div>
+            </div>
+
+            <div class="campaign-content">
+                <div class="main-content">
+                    <h2>Sobre esta Vaquinha</h2>
+                    <p id="campaignDescription"></p>
+
+                    <div id="updatesSection" style="background: rgba(217, 164, 65, 0.14); border: 1px dashed var(--gold-dark); padding: 1.5rem; border-radius: 8px; margin: 2rem 0; display: none;">
+                        <h3 style="color: var(--gold-dark); margin-top: 0; font-family: var(--font-head);">📰 Atualizações</h3>
+                        <div id="updatesList"></div>
+                    </div>
+
+                    <h2>Progresso da Arrecadação</h2>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span class="current-amount">R$ <span id="currentAmount">0</span></span>
+                            <span class="target-amount">de R$ <span id="targetAmount">0</span></span>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="stat">
+                                <strong id="percentage">0</strong>%
+                                <p>Arrecadado</p>
+                            </div>
+                            <div class="stat">
+                                <strong id="daysLeft">0</strong>
+                                <p>Dias Restantes</p>
+                            </div>
+                            <div class="stat">
+                                <strong id="supporters">0</strong>
+                                <p>Apoiadores</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Apoie esta Vaquinha</h2>
+                    <div class="donation-form">
+                        <div class="quick-amounts">
+                            <button class="quick-btn" onclick="setDonationAmount(50)">R$ 50</button>
+                            <button class="quick-btn" onclick="setDonationAmount(100)">R$ 100</button>
+                            <button class="quick-btn" onclick="setDonationAmount(500)">R$ 500</button>
+                            <button class="quick-btn" onclick="setDonationAmount(1000)">R$ 1000</button>
+                        </div>
+                        <div class="custom-donation">
+                            <input type="number" id="customAmount" placeholder="Outro valor" min="1" step="0.01">
+                            <button class="btn btn-primary" onclick="generatePix()">Apoiar com PIX</button>
+                        </div>
+
+                        <div class="pix-section" id="pixSection" style="display:none; margin-top:1.5rem; padding:1.75rem; background:var(--card); border:2px dashed var(--card-edge); border-radius:8px; text-align:center;">
+                            <h3 style="margin-top:0; font-family: var(--font-head); color: var(--ink);">📱 Pague com PIX</h3>
+                            <p style="color:var(--ink-soft); font-size:0.9rem;">Valor: <strong id="pixAmountLabel" style="color: var(--mercury); font-family: var(--font-mono);">R$ 0</strong> — escaneie o QR Code no app do seu banco ou copie o código</p>
+                            <div id="qrcodeContainer" style="display:flex; justify-content:center; margin:1rem 0;"></div>
+                            <div style="display:flex; gap:0.5rem; max-width:420px; margin:0 auto;">
+                                <input type="text" id="pixCode" readonly style="flex:1; padding:0.6rem; border:2px solid var(--card-edge); border-radius:6px; font-size:0.72rem; font-family: var(--font-mono); background: #fff; color: var(--ink);">
+                                <button class="btn btn-primary" onclick="copyPixCode()">Copiar</button>
+                            </div>
+                            <button class="btn" style="margin-top:1.2rem; background:var(--stamp); color:var(--cream); border:none; padding:0.75rem 1.5rem; border-radius:8px; cursor:pointer; font-weight:700; font-family: var(--font-body);" onclick="confirmPixDonation()">✅ Já paguei, confirmar apoio</button>
+                        </div>
+                    </div>
+
+                    <h2>Últimos Apoiadores</h2>
+                    <div id="supporters-list" class="supporters-list">
+                        <!-- Apoiadores serão listados aqui -->
+                    </div>
+
+                    <div id="commentsSection" style="margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed var(--card-edge);">
+                        <h2>Comentários e Apoio</h2>
+                        <div id="commentsList" style="display: grid; gap: 1rem;"></div>
+                    </div>
+                </div>
+
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h3>✓ Verificado</h3>
+                        <p style="font-size: 0.9rem; color: var(--ink-soft); margin: 0;">Esta campanha passou por verificação rigorosa</p>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>⭐ Reputação</h3>
+                        <div id="reputationInfo" style="font-size: 0.95rem;"></div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Informações</h3>
+                        <div class="info-item">
+                            <strong>Data de Término:</strong>
+                            <p id="deadlineDate"></p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Criador:</strong>
+                            <p id="creatorName"></p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Categoria:</strong>
+                            <p id="categoryName"></p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Visualizações:</strong>
+                            <p id="viewsCount">-</p>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Compartilhe</h3>
+                        <div class="share-buttons">
+                            <button class="share-btn" onclick="shareOn('facebook')">Facebook</button>
+                            <button class="share-btn" onclick="shareOn('whatsapp')">WhatsApp</button>
+                            <button class="share-btn" onclick="shareOn('twitter')">Twitter</button>
+                            <button class="share-btn" onclick="copyLink()">Copiar Link</button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>✅ Apoio Registrado com Sucesso!</h2>
+            <p>Muito obrigado por apoiar esta campanha. Você receberá atualizações por email.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Fechar</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Vakinha.vk - Plataforma de Crowdfunding. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        loadCampaignDetails();
+    </script>
+</body>
+</html>
