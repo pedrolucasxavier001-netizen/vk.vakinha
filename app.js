@@ -56,6 +56,14 @@ function listView(){
  
  ${!qdone?'':items.length?`<div class="grid">${items.map(c=>`<a class="card" href="#c/${esc(c.id)}">${pic(c)?`<img class="cimg" src="${pic(c)}" alt="">`:''}<span class="tag">${esc(c.cat)}</span><h3>${esc(c.title)}</h3><div class="meta">por ${esc(c.org)}${c.loc?' · '+esc(c.loc):''}${c.ex?' · exemplo':''}</div><div style="margin-top:14px">${bricks(pct(c))}</div><div class="nums"><span><strong>${brl(c.raised)}</strong> de ${brl(c.goal)}</span><span class="meta">${leftTxt(c)}</span></div></a>`).join('')}</div>`:`<div class="empty">Nenhuma campanha encontrada com esses filtros. <a href="#criar">Crie a primeira.</a></div>`}`;
 }
+const canDelete=c=>Boolean(ownerId&&c&&c.owner&&c.owner===ownerId);
+async function removeCampaign(c){
+ if(!canDelete(c))return false;
+ if(store){try{await store.collection('campanhas').doc(c.id).delete()}catch(e){return false}}
+ db=db.filter(x=>x.id!==c.id);
+ if(!store)save();
+ return true;
+}
 function detailView(id){
  const c=db.find(x=>x.id===id);
  if(!c)return `<div class="empty" style="margin-top:40px">Campanha não encontrada. <a href="#">Voltar às campanhas</a></div>`;
@@ -80,7 +88,7 @@ function detailView(id){
  <div class="err" id="err" role="alert"></div>
  <button class="btn acc" style="width:100%;margin-top:8px">Continuar para o pagamento</button>
  <p class="hint">${c.pix||normLink(c.link)?'O pagamento vai direto para o organizador. O site não confirma pagamentos.':'Esta campanha ainda não cadastrou uma forma de pagamento.'}</p></form><div id="pixbox"></div>`:`<h2 style="font-size:24px">Campanha encerrada</h2><p class="meta">O prazo terminou, então esta campanha não recebe novas doações.</p>`}
- <button class="btn ghost" style="width:100%;margin-top:16px" data-act="heart" data-id="${esc(c.id)}">♥ Dar um coração (${c.hearts||0})</button><button class="btn ghost" style="width:100%;margin-top:10px" data-act="share">Copiar link da campanha</button></aside></div>`;
+ <button class="btn ghost" style="width:100%;margin-top:16px" data-act="heart" data-id="${esc(c.id)}">♥ Dar um coração (${c.hearts||0})</button><button class="btn ghost" style="width:100%;margin-top:10px" data-act="share">Copiar link da campanha</button>${canDelete(c)?`<button class="btn danger" style="width:100%;margin-top:10px" data-act="delete" data-id="${esc(c.id)}">Excluir minha vaquinha</button><p class="hint" style="text-align:center">Somente o criador desta campanha pode excluí-la.</p>`:''}</aside></div>`;
 }
 function createView(){pendImg='';
  const min=new Date(now+DAY).toISOString().slice(0,10);
@@ -222,7 +230,8 @@ function route(keep){renderAcct();{const n=$('#mainnav');n&&n.classList.remove('
  $('#app').innerHTML=xv?xv:h==='criar'?createView():h==='sobre'?sobreView():h==='arrecadar'?arrecadarView():h.startsWith('c/')?detailView(decodeURIComponent(h.slice(2))):listView();
  if(!keep&&!h.startsWith('lista'))window.scrollTo(0,0);if(!keep&&(h==='doar'||h==='buscar'||h.startsWith('causa/'))){const l=$('#lista');l&&l.scrollIntoView();if(h==='buscar'){const q=$('#qt');q&&q.focus()}}
 }
-let me='';try{me=localStorage.getItem('mut_me')||''}catch(e){}
+let me='',ownerId='';
+try{me=localStorage.getItem('mut_me')||'';ownerId=localStorage.getItem('mut_owner_id')||'';if(!ownerId){ownerId='owner_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);localStorage.setItem('mut_owner_id',ownerId)}}catch(e){}
 function renderAcct(){const a=$('#acct');if(!a)return;a.innerHTML=me?`<span class="meta" style="padding:0 6px">Olá, ${esc(me)}</span><button class="lb" type="button" data-act="logout">Sair</button>`:`<button class="lb" type="button" data-act="login">Entrar</button>`}
 addEventListener('hashchange',()=>route());
 setTimeout(()=>{let seen=false;try{seen=sessionStorage.getItem('mut_seen')==='1';sessionStorage.setItem('mut_seen','1')}catch(e){}if(!me&&!seen){const d=$('#dlg');if(d&&d.showModal){setMode('in');d.showModal();$('#le').focus()}}},400);
@@ -248,6 +257,7 @@ document.addEventListener('click',e=>{
  else if(a==='login'){setMode('in');$('#dlg').showModal();$('#le').focus()}
  else if(a==='logout'){me='';try{localStorage.removeItem('mut_me')}catch(x){}renderAcct();if(location.hash.startsWith('#c/'))route(true);toast('Você saiu.')}
  else if(a==='dd'){const d=b.parentElement,o=!d.classList.contains('open');document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+ else if(a==='delete'){const c=db.find(x=>x.id===b.dataset.id);if(!c)return;if(!canDelete(c)){toast('Somente quem criou a campanha pode excluí-la.');return}if(!confirm('Excluir esta vaquinha? Esta ação não pode ser desfeita.'))return;removeCampaign(c).then(ok=>{if(ok){location.hash='doar';toast('Vaquinha excluída.')}else toast('Não foi possível excluir a vaquinha. Verifique a permissão de edição.')})}
  else if(a==='heart'){const c=db.find(x=>x.id===b.dataset.id);if(!c)return;let hs=[];try{hs=JSON.parse(localStorage.getItem('mut_h'))||[]}catch(x){}
   if(hs.includes(c.id)){toast('Você já deu um coração a esta campanha.');return}
   patch(c,{hearts:(c.hearts||0)+1}).then(ok=>{if(ok){hs.push(c.id);try{localStorage.setItem('mut_h',JSON.stringify(hs))}catch(x){}route(true);toast('Coração enviado!')}else toast('Não foi possível enviar o coração: é preciso permissão de edição neste site.')})}
@@ -274,7 +284,7 @@ document.addEventListener('submit',e=>{
   const m=t.length<5?['t','Escreva um título com pelo menos 5 letras.']:d.length<30?['d','Descreva a campanha com pelo menos 30 caracteres.']:!(g>=100)?['g','A meta mínima é R$ 100.']:!(en>Date.now())?['e','Escolha uma data limite no futuro.']:!f.l.value?['l','Selecione o estado da campanha.']:(f.pk.value.trim()||f.pt.value)&&!pix?['pk','Escolha o tipo e digite uma chave Pix válida.']:f.pl.value.trim()&&!lnk?['pl','O link precisa ser um endereço completo que comece com https://']:!pix&&!lnk?['pk','Informe uma chave Pix ou um link de pagamento.']:!o?['o','Informe o nome de quem organiza.']:null;
   if(m){err.textContent=m[1];f[m[0]].focus();return}
   const id='u'+Date.now().toString(36);
-  const done=publish({id,title:t,desc:d,goal:Math.round(g),raised:0,cat:f.c.value,org:o,end:en,donors:[],img:pendImg,loc:f.l.value,ong:f.ong.checked,pix,pixType:f.pt.value,link:lnk,created:Date.now()});
+  const done=publish({id,title:t,desc:d,goal:Math.round(g),raised:0,cat:f.c.value,org:o,end:en,donors:[],img:pendImg,loc:f.l.value,ong:f.ong.checked,pix,pixType:f.pt.value,link:lnk,created:Date.now(),owner:ownerId});
   done.then(m=>{if(publish.ok)location.hash='c/'+id;toast(m)});
  }
 });
