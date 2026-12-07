@@ -1,107 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vakinha - Plataforma de Crowdfunding</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vaquinha do Bem — vaquinhas online</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="navbar-brand">
-                <a href="index.html" class="logo">Vakinha.vk</a>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="active">Início</a></li>
-                <li><a href="campanhas.html">Campanhas</a></li>
-                <li><a href="criar.html" class="btn-criar">+ Criar Vaquinha</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <div class="container">
-            <h1>Realize seus Sonhos com Vakinha.vk</h1>
-            <p>Platforma segura e fácil para arrecadar fundos para seus projetos</p>
-            <a href="criar.html" class="btn btn-primary">Começar Agora</a>
-        </div>
-    </section>
-
-    <section class="features">
-        <div class="container">
-            <h2>Por que confiar em Vakinha.vk?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">✨</div>
-                    <h3>100% Verificado</h3>
-                    <p>Todas as campanhas passam por verificação rigorosa antes da publicação</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🛡️</div>
-                    <h3>Ultra Seguro</h3>
-                    <p>Proteção contra fraudes com certificados SSL e criptografia de dados</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📈</div>
-                    <h3>Transparência Total</h3>
-                    <p>Acompanhe cada real com relatórios detalhados e atualizações em tempo real</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">👥</div>
-                    <h3>Comunidade Ativa</h3>
-                    <p>Mais de 50 mil pessoas já realizaram seus sonhos aqui</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="featured-campaigns">
-        <div class="container">
-            <h2>Campanhas em Destaque</h2>
-            <div class="campaigns-grid" id="campaignsContainer">
-                <!-- Campanhas serão carregadas aqui via JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">R$ 2.5M+</div>
-                    <div class="stat-label">já arrecadado</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">12.5K</div>
-                    <div class="stat-label">campanhas bem-sucedidas</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">87K+</div>
-                    <div class="stat-label">pessoas ajudadas</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">98%</div>
-                    <div class="stat-label">taxa de satisfação</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta">
-        <div class="container">
-            <h2>Pronto para transformar vidas?</h2>
-            <p>Comece agora e ajude quem mais precisa. Sua vaquinha pode ser a solução para alguém.</p>
-            <a href="criar.html" class="btn btn-primary">Criar Vaquinha Agora</a>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Vakinha.vk - Plataforma de Crowdfunding. Todos os direitos reservados.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><b></b>Vaquinha do Bem</a>
+<button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" data-act="menu">☰</button><nav id="mainnav" aria-label="Principal"><div class="dd"><button class="lb" type="button" data-act="dd" aria-haspopup="true" aria-expanded="false">Doar ▾</button><div class="ddm"><a href="#doar">Vaquinhas</a><a href="#amadas">Mais amadas</a><a href="#coracoes">Corações</a><a href="#causas">Causas</a><a href="#ongs">ONGs</a></div></div><div class="dd"><button class="lb" type="button" data-act="dd" aria-haspopup="true" aria-expanded="false">Arrecadar ▾</button><div class="ddm"><a href="#arrecadar">Como criar uma vaquinha</a><a href="#anuncios">Anúncios</a><a href="#equipes">Equipes</a></div></div><a href="#sobre">Sobre</a><a href="#buscar">Buscar</a><span id="acct"></span><a class="btn acc cta" href="#criar">Crie sua vaquinha!</a></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<dialog id="dlg" aria-labelledby="dt"><form id="login" novalidate><h2 id="dt" style="font-size:26px">Acessar sua conta</h2><div class="chips" role="tablist" style="margin:12px 0 0"><button class="chip" type="button" role="tab" id="tin" data-act="lmode" data-m="in" aria-pressed="true">Entrar</button><button class="chip" type="button" role="tab" id="tup" data-act="lmode" data-m="up" aria-pressed="false">Criar conta</button><button class="chip" type="button" role="tab" id="tgu" data-act="lmode" data-m="guest" aria-pressed="false">Só com nome</button></div><div id="lname" hidden><label for="ln">Seu nome</label><input id="ln" name="ln" maxlength="60" autocomplete="name"></div><div id="lcred"><label for="le">E-mail</label><input id="le" name="le" type="email" autocomplete="email"><label for="lp">Senha</label><input id="lp" name="lp" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres"></div><div class="err" id="lerr" role="alert"></div><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" id="lsub">Entrar</button><button class="btn ghost" type="button" data-act="closedlg">Continuar sem entrar</button></div><div class="gsep">ou</div><button type="button" class="btn ghost" style="width:100%" data-act="google">Entrar com Google (em breve)</button><p class="hint">Primeira vez aqui? Digite e-mail e senha e clique em Entrar: sua conta é criada na hora. Prefere não usar e-mail? Escolha “Só com nome”.<br>Demonstração: a conta fica salva só neste navegador. Não use uma senha que você usa em outros sites.</p></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer><div class="wrap">Vaquinha do Bem é um protótipo. As doações são simuladas: nenhum pagamento real é processado. As campanhas ficam salvas no próprio site. <a href="#dados">Exportar dados</a></div></footer>
+<script src="app.js" defer></script>
 </body>
 </html>
